@@ -1,0 +1,6 @@
+# Libraries for the SMS Smishing Detector.
+# The demo app (app.py) only needs streamlit + scikit-learn.
+# pandas is only needed if you re-train the model with train_model.py.
+streamlit>=1.42
+scikit-learn>=1.3
+pandas>=2.0

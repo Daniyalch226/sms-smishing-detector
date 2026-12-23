@@ -1,0 +1,279 @@
+{
+  "dataset": {
+    "name": "SMS Phishing Dataset for Machine Learning and Pattern Recognition",
+    "authors": "Sandhya Mishra & Devpriya Soni (2022)",
+    "source": "Mendeley Data, DOI 10.17632/f45bkkt8pr.1",
+    "total": 5971,
+    "counts": {
+      "ham": 4844,
+      "spam": 489,
+      "smishing": 638
+    },
+    "train_size": 4776,
+    "test_size": 1195
+  },
+  "models": {
+    "Multinomial Naive Bayes": {
+      "accuracy": 0.969,
+      "precision_macro": 0.9024,
+      "recall_macro": 0.8994,
+      "f1_macro": 0.8985,
+      "per_class": {
+        "ham": {
+          "precision": 0.9949,
+          "recall": 0.9979,
+          "f1": 0.9964,
+          "support": 969
+        },
+        "spam": {
+          "precision": 0.7838,
+          "recall": 0.8878,
+          "f1": 0.8325,
+          "support": 98
+        },
+        "smishing": {
+          "precision": 0.9286,
+          "recall": 0.8125,
+          "f1": 0.8667,
+          "support": 128
+        }
+      },
+      "best_params": {
+        "alpha": 0.01
+      },
+      "cv_f1_macro": 0.8857,
+      "train_seconds": 30.5
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9615,
+      "precision_macro": 0.8754,
+      "recall_macro": 0.8855,
+      "f1_macro": 0.8788,
+      "per_class": {
+        "ham": {
+          "precision": 0.9959,
+          "recall": 0.9917,
+          "f1": 0.9938,
+          "support": 969
+        },
+        "spam": {
+          "precision": 0.7321,
+          "recall": 0.8367,
+          "f1": 0.781,
+          "support": 98
+        },
+        "smishing": {
+          "precision": 0.8983,
+          "recall": 0.8281,
+          "f1": 0.8618,
+          "support": 128
+        }
+      },
+      "best_params": {
+        "C": 1
+      },
+      "cv_f1_macro": 0.8821,
+      "train_seconds": 43.6
+    },
+    "Linear SVM": {
+      "accuracy": 0.9665,
+      "precision_macro": 0.8919,
+      "recall_macro": 0.8921,
+      "f1_macro": 0.8914,
+      "per_class": {
+        "ham": {
+          "precision": 0.9948,
+          "recall": 0.9959,
+          "f1": 0.9954,
+          "support": 969
+        },
+        "spam": {
+          "precision": 0.781,
+          "recall": 0.8367,
+          "f1": 0.8079,
+          "support": 98
+        },
+        "smishing": {
+          "precision": 0.9,
+          "recall": 0.8438,
+          "f1": 0.871,
+          "support": 128
+        }
+      },
+      "best_params": {
+        "C": 0.1
+      },
+      "cv_f1_macro": 0.8848,
+      "train_seconds": 33.4
+    },
+    "Random Forest": {
+      "accuracy": 0.9573,
+      "precision_macro": 0.9004,
+      "recall_macro": 0.8457,
+      "f1_macro": 0.8711,
+      "per_class": {
+        "ham": {
+          "precision": 0.9748,
+          "recall": 1.0,
+          "f1": 0.9873,
+          "support": 969
+        },
+        "spam": {
+          "precision": 0.7978,
+          "recall": 0.7245,
+          "f1": 0.7594,
+          "support": 98
+        },
+        "smishing": {
+          "precision": 0.9286,
+          "recall": 0.8125,
+          "f1": 0.8667,
+          "support": 128
+        }
+      },
+      "best_params": {
+        "max_depth": null,
+        "n_estimators": 400
+      },
+      "cv_f1_macro": 0.8631,
+      "train_seconds": 156.4
+    }
+  },
+  "best_model": "Multinomial Naive Bayes",
+  "confusion_matrix": {
+    "labels": [
+      "ham",
+      "spam",
+      "smishing"
+    ],
+    "matrix": [
+      [
+        967,
+        0,
+        2
+      ],
+      [
+        5,
+        87,
+        6
+      ],
+      [
+        0,
+        24,
+        104
+      ]
+    ]
+  },
+  "top_words": {
+    "ham": [
+      "lor",
+      "lt gt",
+      "later",
+      "she",
+      "lol",
+      "yeah",
+      "ask",
+      "doing",
+      "going to",
+      "anything",
+      "yup",
+      "morning"
+    ],
+    "spam": [
+      "noida",
+      "poly",
+      "ur mob",
+      "ringtones",
+      "chat to",
+      "credits",
+      "just txt",
+      "sunshine",
+      "ur cash",
+      "tone",
+      "polys",
+      "tell ur"
+    ],
+    "smishing": [
+      "awarded",
+      "paytm",
+      "prize guaranteed",
+      "guaranteed call",
+      "selected to",
+      "urgent your",
+      "claim code",
+      "land",
+      "from land",
+      "land line",
+      "dear customer",
+      "number has"
+    ]
+  },
+  "errors": [
+    {
+      "text": "\tWhat do U want for Xmas? How about 100 free text messages & a new video phone with half price line rental? Call free now on 0800 0721072 to find out more!",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message that looks like a simple advertisement, so the model chose spam."
+    },
+    {
+      "text": "\tYou are being ripped off! Get your mobile content from www.clubmoby.com call 08717509990 poly/true/Pix/Ringtones/Games six downloads for only 3",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message that looks like a simple advertisement, so the model chose spam."
+    },
+    {
+      "text": "This weeks SavaMob member offers are now accessible. Just call 08709501522 for details! SavaMob, POBOX 139, LA3 2WU. Only £1.50/week. SavaMob - offers mobile!",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message that looks like a simple advertisement, so the model chose spam."
+    },
+    {
+      "text": "Records indicate you were involved in an accident in the last 2.5 years. As such you are entitled to claim compensation, Reply CLAIM for info or STOP to opt out",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message but it has no link, email or phone number, so the strongest danger signals are missing; fraud message that looks like a simple advertisement, so the model chose spam."
+    },
+    {
+      "text": "XCLUSIVE@CLUBSAISAI 2MOROW 28/5 SOIREE SPECIALE ZOUK WITH NICHOLS FROM PARIS.FREE ROSES 2 ALL LADIES !!! info: 07946746291/07880867867",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message that looks like a simple advertisement, so the model chose spam."
+    },
+    {
+      "text": "\tReply with your name and address and YOU WILL RECEIVE BY POST a weeks completely free accommodation at various global locations www.phb1.com ph:08700435505150p",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message that looks like a simple advertisement, so the model chose spam."
+    },
+    {
+      "text": "\tSMS. ac Blind Date 4U!: Rodds1 is 21/m from Aberdeen, United Kingdom. Check Him out http://img. sms. ac/W/icmb3cktz8r7!-4 no Blind Dates send HIDE",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message that looks like a simple advertisement, so the model chose spam."
+    },
+    {
+      "text": "Local Covid19 Study: Compensation up to $1,220! Qualify Here:1200cash4study1.com/",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message that looks like a simple advertisement, so the model chose spam."
+    },
+    {
+      "text": "You have won a Nokia 7250i. This is what you get when you win our FREE auction. To take part send Nokia to 86021 now. HG/Suite342/2Lands Row/W1JHL 16+",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message but it has no link, email or phone number, so the strongest danger signals are missing; fraud message that looks like a simple advertisement, so the model chose spam."
+    },
+    {
+      "text": "\tDear Voucher holder Have your next meal on us. Use the following link on your pc 2 enjoy a 2 4 1 dining experiencehttp://www.vouch4me.com/etlp/dining.asp",
+      "true": "smishing",
+      "predicted": "spam",
+      "reason": "Fraud message that looks like a simple advertisement, so the model chose spam."
+    }
+  ],
+  "samples": {
+    "ham": "No i'm not gonna be able to. || too late notice. || i'll be home in a few weeks anyway. || what are the plans",
+    "spam": "FREE entry into our £350 weekly competition just text the word WIN to 80086 NOW. 18 T&C www.txttowin.co.uk",
+    "smishing": "We regret to inform you that your NAB card is now locked. To unlock please update security details at http://www.nabmobile"
+  },
+  "imbalance_note": "Ham is 81% of the data, so Logistic Regression, Linear SVM and Random Forest were trained with class_weight='balanced' to give spam and smishing more importance. Multinomial Naive Bayes has no class_weight option and used natural class priors."
+}
